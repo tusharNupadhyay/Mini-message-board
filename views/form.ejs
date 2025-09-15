@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+</head>
+<body>
+    <h1><%= title %></h1>
+    <% if (error) { %>
+    <p style="color: red;"><%= error %></p>
+  <% } %>
+    <form method="POST" action="/new">
+    <label>
+        Author's Name:
+        <input type="text" name="authorName" placeholder="author's name" autocomplete="off">
+    </label>
+    <label>
+        Message:
+        <input type="text" 
+        name="authorText" placeholder="text message" autocomplete="off">
+    </label>
+    <input type="submit" value="submit">
+    </form>
+      <a href="/">← Back to all messages</a>
+</body>
+</html>

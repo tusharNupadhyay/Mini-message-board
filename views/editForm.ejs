@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1>Edit Message</h1>
+    <% if (error) { %>
+  <p style="color: red;"><%= error %></p>
+<% } %>
+
+    <form action="/message/<%= message.id %>/edit" method="POST">
+        <label>
+            Author Name: 
+            <input type="text" name="user" value="<%= message.user %>">
+        </label>
+        <label>
+            Message:
+            <input type="text" name="text" value="<%= message.text %>">
+        </label>
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>

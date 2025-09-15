@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1>
+        <%= locals.title %>
+    </h1>
+    <ul>
+    <% message.forEach(msg => { %>
+    <li>
+      <a href="/message/<%= msg.id %>">
+        <strong><%= msg.user %></strong>: <%= msg.text %>
+      </a>
+      <form action="/message/<%= msg.id %>/delete" method="POST">
+  <button type="submit">Delete</button>
+</form>
+    </li>
+  <% }) %>
+</ul>
+<p>
+    <a href="/new">Add a new message</a>  
+  </p>
+</body>
+</html>

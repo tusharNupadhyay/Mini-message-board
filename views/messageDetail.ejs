@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1><%= title %></h1>
+    <p><strong>From:</strong> <%= msg.user %></p>
+  <p><strong>Message:</strong> <%= msg.text %></p>
+  <p><strong>Added:</strong> <%= msg.added.toLocaleString() %></p>
+  
+
+<form action="/message/<%= msg.id %>/edit" method="GET">
+    <button type="submit">Edit</button>
+  </form>
+
+  <form action="/message/<%= msg.id %>/delete" method="POST">
+  <button type="submit">Delete</button>
+</form>
+  <a href="/">← Back to all messages</a>
+
+</body>
+</html>
