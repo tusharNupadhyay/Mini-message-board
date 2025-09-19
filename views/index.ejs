@@ -4,16 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %></title>
+    <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body style="display: flex; flex-direction: column; align-items:center; min-height: 100%;">
     <h1>
         <%= locals.title %>
     </h1>
-    <ul>
+    <ul style="display: flex; flex-direction: column; gap: 2rem; list-style: none; flex: 1;">
     <% message.forEach(msg => { %>
-    <li>
-      <a href="/message/<%= msg.id %>">
-        <strong><%= msg.user %></strong>: <%= msg.text %>
+    <li style="display: flex; justify-content: space-around;align-items: center; gap: 1rem; font-size: large;">
+      <a  style="text-decoration: none;" href="/message/<%= msg.id %>">
+        <p style="color: rgb(0, 0, 0);"><strong ><%= msg.user %></strong>: <%= msg.text %></p>
       </a>
       <form action="/message/<%= msg.id %>/delete" method="POST">
   <button type="submit">Delete</button>
@@ -22,7 +23,7 @@
   <% }) %>
 </ul>
 <p>
-    <a href="/new">Add a new message</a>  
+    <a style="text-decoration: none; color: black; font-size: 20px; font-weight: 600;" href="/new">Add a new message</a>  
   </p>
 </body>
 </html>
